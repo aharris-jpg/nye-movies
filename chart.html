@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NYE Movie Moments — When to Press Play</title>
+</head>
+
+<body style="margin:0;background:#f3f6ff;">
+
+<section class="vi-nye" role="region" aria-labelledby="vi-nye-title"
+  style="max-width:980px;width:100%;margin:16px auto;
+         font:14px/1.35 system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+         color:#0b1220;border-radius:18px;
+         box-shadow:0 12px 30px rgba(15,23,42,.14),0 40px 100px rgba(0,0,0,.12);
+         overflow:hidden;">
+
+<style>
+/* ========== CORE / COLORS ========== */
+.vi-nye, .vi-nye *{ box-sizing:border-box; font-family:inherit; }
+
+.vi-nye{
+  --ink:#0b1220;
+  --muted:#475569;
+  --border:#d9e0ee;
+
+  --gold:#f59e0b;
+  --gold-soft:#fde68a;
+  --blue:#2563eb;
+  --violet:#a855f7;
+
+  background:
+    radial-gradient(circle at 12% -10%, rgba(245,158,11,.22), transparent 55%),
+    radial-gradient(circle at 92% 6%, rgba(37,99,235,.18), transparent 60%),
+    radial-gradient(circle at 70% 120%, rgba(168,85,247,.12), transparent 55%),
+    linear-gradient(180deg,#ffffff,#f5f7ff);
+  position:relative;
+}
+
+/* gradient frame */
+.vi-nye::before{
+  content:"";
+  position:absolute; inset:-1px; border-radius:20px; padding:1px;
+  background:linear-gradient(135deg,
+    rgba(245,158,11,.95),
+    rgba(37,99,235,.75),
+    rgba(168,85,247,.65),
+    rgba(245,158,11,.9)
+  );
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor; mask-composite:exclude;
+  pointer-events:none;
+}
+
+/* ========== CINEMA ACCENTS ========== */
+.reel{
+  height:18px;
+  background:linear-gradient(180deg,#0b1020,#131a33);
+  position:relative;
+}
+.reel::before{
+  content:"";
+  position:absolute; inset:0;
+  background:
+    radial-gradient(circle, rgba(255,255,255,.6) 0 36%, transparent 38%)
+    0 50%/26px 10px repeat-x;
+  opacity:.4;
+}
+.bulbs{
+  height:12px;
+  background:
+    radial-gradient(circle, rgba(245,158,11,.95) 0 3px, transparent 3.5px)
+    0 50%/22px 12px repeat-x;
+  opacity:.6;
+}
+.sparkles{
+  position:absolute; inset:0; pointer-events:none;
+  background:
+    radial-gradient(circle, rgba(245,158,11,.45) 0 1.6px, transparent 3px) 24px 40px/180px 180px,
+    radial-gradient(circle, rgba(37,99,235,.35) 0 1.5px, transparent 3px) 120px 80px/240px 240px,
+    radial-gradient(circle, rgba(168,85,247,.28) 0 1.4px, transparent 3px) 60px 160px/260px 260px;
+  opacity:.85;
+}
+
+/* ========== HEADER ========== */
+.head{
+  padding:16px;
+  border-bottom:1px solid var(--border);
+  background:
+    linear-gradient(90deg, rgba(245,158,11,.16), rgba(37,99,235,.12), rgba(168,85,247,.1)),
+    linear-gradient(180deg,#ffffff,#f7f9ff);
+}
+
+.kicker{
+  display:inline-flex; align-items:center; gap:10px;
+  padding:6px 12px;
+  border-radius:999px;
+  border:1px solid rgba(245,158,11,.4);
+  background:#fff;
+  font-size:12px; font-weight:900;
+}
+.kicker .dot{
+  width:10px;height:10px;border-radius:999px;
+  background:linear-gradient(180deg,var(--gold-soft),var(--gold));
+  box-shadow:0 0 0 6px rgba(245,158,11,.18);
+}
+
+.title{
+  margin:10px 0 6px;
+  font-size:clamp(18px,2vw,24px);
+  font-weight:990;
+}
+.sub{
+  margin:0;
+  font-size:13px;
+  color:var(--muted);
+}
+
+.legend{ display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
+.badge{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:6px 10px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  background:#fff;
+  font-size:12px; font-weight:900;
+  box-shadow:0 10px 18px rgba(15,23,42,.08);
+}
+.sw{width:10px;height:10px;border-radius:999px;}
+.sw.blue{background:var(--blue);}
+.sw.gold{background:var(--gold);}
+
+/* ========== TABLE ========== */
+.table-wrap{ padding:14px; overflow-x:auto; }
+.table{ min-width:860px; }
+
+.row{
+  display:grid;
+  grid-template-columns:66px 210px 270px 150px 150px;
+  gap:12px;
+  align-items:center;
+  margin:10px 0;
+  padding:12px;
+  border-radius:16px;
+  border:1px solid var(--border);
+  background:
+    radial-gradient(circle at 6% 30%, rgba(245,158,11,.08), transparent 40%),
+    linear-gradient(180deg,#ffffff,#fbfcff);
+  box-shadow:0 12px 26px rgba(15,23,42,.1);
+  position:relative;
+  overflow:hidden;
+  transition:.15s ease;
+}
+.row::before{
+  content:"";
+  position:absolute; inset:0;
+  background:linear-gradient(90deg,transparent,rgba(37,99,235,.18),rgba(245,158,11,.18),transparent);
+  opacity:0;
+  transform:translateX(-50%);
+}
+.row:hover::before{
+  opacity:1;
+  animation:shine 1s ease both;
+}
+@keyframes shine{
+  from{ transform:translateX(-60%); }
+  to{ transform:translateX(120%); }
+}
+.row:hover{ transform:translateY(-1px); }
+
+.row--head{
+  background:linear-gradient(90deg, rgba(245,158,11,.12), rgba(37,99,235,.1));
+  font-size:11px;
+  font-weight:950;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+}
+
+.poster{
+  width:56px;height:80px;border-radius:12px;
+  overflow:hidden;border:1px solid var(--border);
+}
+.poster img{width:100%;height:100%;object-fit:cover;}
+
+.film{ font-weight:900; }
+.moment{ color:#334155; }
+
+.timebox{
+  display:flex;flex-direction:column;align-items:flex-end;
+  gap:6px;
+  padding:9px 10px;
+  border-radius:14px;
+  border:1px solid var(--border);
+  background:#fff;
+  box-shadow:0 10px 20px rgba(15,23,42,.1);
+}
+.timebox .lbl{
+  font-size:10px;font-weight:950;text-transform:uppercase;
+}
+.timebox .val{
+  font-size:14px;font-weight:990;
+}
+.timebox.ts .lbl{ color:var(--blue); }
+.timebox.start .lbl{ color:var(--gold); }
+
+/* ========== FOOTER / EMBED ========== */
+.foot{
+  padding:16px;
+  border-top:1px solid var(--border);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:14px;
+}
+
+.embed-btn{
+  appearance:none;
+  border:1px solid rgba(37,99,235,.35);
+  background:#fff;
+  border-radius:999px;
+  padding:10px 16px;
+  font-size:12px;
+  font-weight:950;
+  cursor:pointer;
+  display:inline-flex; align-items:center; gap:8px;
+  box-shadow:0 12px 24px rgba(15,23,42,.12);
+}
+.embed-btn:hover{
+  border-color:var(--gold);
+}
+
+.logo-bottom img{
+  width:140px;
+  filter:drop-shadow(0 10px 18px rgba(15,23,42,.14));
+}
+
+.toast{
+  position:fixed;
+  left:50%; bottom:18px;
+  transform:translateX(-50%);
+  background:rgba(11,16,32,.92);
+  color:#fff;
+  padding:10px 14px;
+  border-radius:14px;
+  font-size:12px;
+  font-weight:850;
+  display:none;
+  z-index:9999;
+}
+</style>
+
+<div class="reel"></div>
+<div class="bulbs"></div>
+<div class="sparkles"></div>
+
+<header class="head">
+  <div class="kicker"><span class="dot"></span> NYE • Cinema</div>
+  <h2 id="vi-nye-title" class="title">
+    The Exact Times to Start Movies So Iconic Scenes Hit Midnight on New Year’s Eve
+  </h2>
+  <p class="sub">
+    This chart shows the <strong>exact time to press play</strong> so the highlighted scene lands at <strong>12:00 AM</strong>.
+  </p>
+
+  <div class="legend">
+    <span class="badge"><span class="sw blue"></span> On-screen moment</span>
+    <span class="badge"><span class="sw gold"></span> Press play at</span>
+  </div>
+</header>
+
+<div class="table-wrap">
+  <div class="table">
+    <div class="row row--head">
+      <div>Poster</div>
+      <div>Title</div>
+      <div>Moment</div>
+      <div style="text-align:right;">On-screen</div>
+      <div style="text-align:right;">Start</div>
+    </div>
+    <div class="rows-js"></div>
+  </div>
+</div>
+
+<footer class="foot">
+  <button class="embed-btn">📎 Copy embed</button>
+  <div class="logo-bottom">
+    <img src="https://i.postimg.cc/nLWxFkC4/download.png" alt="Vegas Insider">
+  </div>
+</footer>
+
+<div class="toast">Embed code copied</div>
+
+<script>
+(function(){
+  var rowsEl = document.querySelector('.rows-js');
+  var embedBtn = document.querySelector('.embed-btn');
+  var toast = document.querySelector('.toast');
+
+  var DATA = [
+    { title:"Wicked", moment:"Defying Gravity battle cry", ts:"02:30:19", start:"9:29:41 PM", img:"https://upload.wikimedia.org/wikipedia/en/3/3c/Wicked_%282024_film%29_poster.png" },
+    { title:"The Great Gatsby (2013)", moment:"Jay Gatsby’s toast", ts:"00:30:03", start:"11:29:57 PM", img:"https://upload.wikimedia.org/wikipedia/en/c/c2/TheGreatGatsby2013Poster.jpg" },
+    { title:"Rocky", moment:"Top of the steps", ts:"01:29:18", start:"10:30:42 PM", img:"https://upload.wikimedia.org/wikipedia/en/1/18/Rocky_poster.jpg" },
+    { title:"When Harry Met Sally", moment:"New Year’s Eve party", ts:"01:29:03", start:"10:30:27 PM", img:"https://upload.wikimedia.org/wikipedia/en/1/1c/WhenHarryMetSallyPoster.jpg" },
+    { title:"Harry Potter 7: Part 2", moment:"Final battle", ts:"01:49:55", start:"10:10:05 PM", img:"https://upload.wikimedia.org/wikipedia/en/d/df/Harry_Potter_and_the_Deathly_Hallows_%E2%80%93_Part_2.jpg" },
+    { title:"The Queen’s Gambit", moment:"Final chess match", ts:"00:59:59", start:"11:00:01 PM", img:"https://upload.wikimedia.org/wikipedia/en/1/12/The_Queen%27s_Gambit_%28miniseries%29.png" },
+    { title:"Mamma Mia!", moment:"The Winner Takes It All", ts:"01:20:40", start:"10:39:20 PM", img:"https://upload.wikimedia.org/wikipedia/en/a/a6/MammaMiaTeaserPoster.JPG" },
+    { title:"Friends (S2E7)", moment:"Ross & Rachel’s first kiss", ts:"00:20:40", start:"11:39:20 PM", img:"https://upload.wikimedia.org/wikipedia/commons/b/bc/Friends_logo.svg" },
+    { title:"LOTR: The Two Towers", moment:"“So it begins”", ts:"02:46:41", start:"9:13:19 PM", img:"https://upload.wikimedia.org/wikipedia/en/a/a1/Lord_Rings_Two_Towers.jpg" },
+    { title:"Stranger Things (4x4)", moment:"Running Up That Hill", ts:"01:11:48", start:"10:48:12 PM", img:"https://upload.wikimedia.org/wikipedia/en/7/78/Stranger_Things_season_4.jpg" },
+    { title:"Fight Club", moment:"Building collapse", ts:"01:25:00", start:"10:35:00 PM", img:"https://upload.wikimedia.org/wikipedia/en/f/fc/Fight_Club_poster.jpg" },
+    { title:"The Matrix", moment:"Neo flies", ts:"02:09:15", start:"9:50:45 PM", img:"https://upload.wikimedia.org/wikipedia/en/d/db/The_Matrix.png" }
+  ];
+
+  rowsEl.innerHTML = DATA.map(d => `
+    <div class="row">
+      <div class="poster"><img src="${d.img}" alt=""></div>
+      <div class="film">${d.title}</div>
+      <div class="moment">${d.moment}</div>
+      <div class="timebox ts"><div class="lbl">On-screen</div><div class="val">${d.ts}</div></div>
+      <div class="timebox start"><div class="lbl">Start</div><div class="val">${d.start}</div></div>
+    </div>
+  `).join("");
+
+  embedBtn.onclick = function(){
+    navigator.clipboard.writeText(document.querySelector('.vi-nye').outerHTML);
+    toast.style.display = "block";
+    setTimeout(()=>toast.style.display="none",2600);
+  };
+})();
+</script>
+
+</section>
+</body>
+</html>
